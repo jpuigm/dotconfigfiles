@@ -77,6 +77,13 @@
                  (eq (buffer-local-value 'major-mode buf) 'magit-status-mode))
         (with-current-buffer buf (magit-refresh-buffer))))))
 
+;; Catch changes made by other processes (shell, other editors, git CLI):
+;; revert unmodified file buffers and refresh magit when Emacs regains focus.
+;; In a terminal this needs tmux `focus-events on` (set in tmux.conf).
+(global-auto-revert-mode 1)
+(setq auto-revert-check-vc-info t)
+(add-hook 'focus-in-hook #'my/magit-refresh-visible)
+
 (use-package project
   :ensure nil) ; Built-in project management
 

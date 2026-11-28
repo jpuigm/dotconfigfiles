@@ -39,7 +39,7 @@ LINKS=(
 
 # The bash files are Ubuntu's stock ones plus tweaks; macOS uses zsh and its own defaults
 if [ "$OS" = "Linux" ]; then
-  LINKS+=("bash/bashrc:.bashrc" "bash/profile:.profile")
+  LINKS+=("bash/bashrc:.bashrc" "bash/profile:.profile" "systemd/emacs.service:.config/systemd/user/emacs.service")
 fi
 
 if [ "${1:-}" = "--check" ]; then

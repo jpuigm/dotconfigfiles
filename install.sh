@@ -30,6 +30,7 @@ LINKS=(
   "tmux/scripts:.tmux/scripts"
   "zsh/zshrc:.zshrc"
   "git/gitconfig:.gitconfig"
+  "git/ignore:.config/git/ignore"
   "claude/settings.json:.claude/settings.json"
   "claude/statusline-capture.sh:.claude/statusline-capture.sh"
   "claude/CLAUDE.md:.claude/CLAUDE.md"
@@ -119,4 +120,21 @@ elif have_git && confirm "nvm not found. Clone it into ~/.nvm?"; then
     "$(git -C "$HOME/.nvm" describe --abbrev=0 --tags --match "v[0-9]*" "$(git -C "$HOME/.nvm" rev-list --tags --max-count=1)")"
 else
   echo "note: nvm not found, see https://github.com/nvm-sh/nvm"
+fi
+
+# Playwright CLI (browser automation for Claude Code) and its user-level skill; needs Node 20+.
+# A global npm package belongs to one nvm Node version, so a version switch brings this prompt back
+if ! command -v playwright-cli >/dev/null 2>&1; then
+  if command -v npm >/dev/null 2>&1 && confirm "Playwright CLI not found. Install it with npm?"; then
+    npm install -g @playwright/cli@latest
+  else
+    echo "note: Playwright CLI not found (npm install -g @playwright/cli@latest)"
+  fi
+fi
+if command -v playwright-cli >/dev/null 2>&1 && [ ! -d "$HOME/.claude/skills/playwright-cli" ]; then
+  if confirm "Install the Playwright CLI skill into ~/.claude/skills?"; then
+    playwright-cli install --skills -g
+  else
+    echo "note: Playwright skill not installed (playwright-cli install --skills -g)"
+  fi
 fi

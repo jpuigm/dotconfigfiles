@@ -8,7 +8,7 @@ My personal dotfiles. Each directory holds the files for one tool; `install.sh` 
 | `tmux/`   | `~/.tmux.conf`, `~/.tmux/scripts/` |
 | `zsh/`    | `~/.zshrc` |
 | `bash/`   | `~/.bashrc`, `~/.profile` (Linux only) |
-| `git/`    | `~/.gitconfig` |
+| `git/`    | `~/.gitconfig`, `~/.config/git/ignore` |
 | `claude/` | `~/.claude/settings.json`, `~/.claude/statusline-capture.sh`, `~/.claude/CLAUDE.md` |
 | `alacritty/` | `~/.config/alacritty/alacritty.toml` |
 | `bin/`    | `~/.local/bin/dotsync` |
@@ -36,7 +36,7 @@ cd dotconfigfiles
 ./install.sh
 ```
 
-Existing files are moved aside as `<name>.bak-<timestamp>`; running it again is safe. For anything it expects but can't find (the tools above, Oh My Zsh, nvm) the script asks before installing it; `./install.sh --yes` installs them all without asking, and with no terminal it just prints a note.
+Existing files are moved aside as `<name>.bak-<timestamp>`; running it again is safe. For anything it expects but can't find (the tools above, Oh My Zsh, nvm, Playwright CLI and its Claude Code skill) the script asks before installing it; `./install.sh --yes` installs them all without asking, and with no terminal it just prints a note.
 
 Afterwards:
 
